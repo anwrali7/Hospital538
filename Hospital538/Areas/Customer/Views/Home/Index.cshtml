@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <h1>Your health, booked in minutes.</h1>
+                <p class="mt-3">
+                    Choose a trusted doctor, pick a suitable day and time,
+                    and confirm your appointment with Hospital538.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a class="btn btn-primary"
+                       asp-area="Customer" asp-controller="Doctor" asp-action="Index">
+                        Make Appointment
+                    </a>
+                    <a class="btn btn-outline-light"
+                       asp-area="Customer" asp-controller="Appointment" asp-action="Index">
+                        View Appointments
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <strong>12</strong>
+                <span>Doctors ready for booking</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <strong>4</strong>
+                <span>Medical specializations</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <strong>Sun–Thu</strong>
+                <span>Appointments from 9:00 AM to 4:30 PM</span>
+            </div>
+        </div>
+    </div>
+</section>

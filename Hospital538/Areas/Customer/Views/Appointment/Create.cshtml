@@ -1,0 +1,40 @@
+﻿@model Appointment
+
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<div class="container mt-5">
+    <h2>Book Appointment</h2>
+    <p class="text-muted">
+        @ViewBag.DoctorName - @ViewBag.SpecializationName
+    </p>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    @* Booking form: patient name, date and time *@
+    <form asp-area="Customer" asp-controller="Appointment" asp-action="Create" method="post">
+        <input type="hidden" asp-for="DoctorId" />
+
+        <div class="mb-3">
+            <label class="form-label">Patient Name</label>
+            <input asp-for="PatientName" class="form-control" placeholder="Enter patient name" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Date</label>
+            <input asp-for="AppointmentDate" type="date" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Time</label>
+            <input asp-for="AppointmentTime" type="time" class="form-control" min="09:00" max="16:30" step="1800" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Appointment</button>
+        <a asp-area="Customer" asp-controller="Doctor" asp-action="Index" class="btn btn-secondary">Back</a>
+    </form>
+</div>
